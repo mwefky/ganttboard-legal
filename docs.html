@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GanttBoard for Jira — Documentation</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 40px 20px; color: #172b4d; line-height: 1.6; }
+h1 { color: #0052cc; }
+h2 { color: #172b4d; margin-top: 40px; border-bottom: 1px solid #dfe1e6; padding-bottom: 8px; }
+h3 { color: #172b4d; margin-top: 24px; }
+p, li { color: #44546f; }
+.updated { color: #6b778c; font-size: 14px; }
+nav a { color: #0052cc; margin-right: 16px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+code { background: #f4f5f7; padding: 2px 6px; border-radius: 3px; font-size: 13px; color: #172b4d; }
+.kbd { display: inline-block; padding: 2px 8px; border: 1px solid #c1c7d0; border-bottom-width: 2px; border-radius: 3px; background: #f4f5f7; font-family: -apple-system, monospace; font-size: 12px; color: #172b4d; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="./">Home</a>
+  <a href="./privacy.html">Privacy</a>
+  <a href="./eula.html">EULA</a>
+  <a href="./support.html">Support</a>
+  <a href="./docs.html">Docs</a>
+</nav>
+<h1>GanttBoard for Jira — Documentation</h1>
+<p class="updated">Version 3.12 · Last updated April 2026</p>
+
+<h2>Quick start</h2>
+<ol>
+<li>Install GanttBoard from the <a href="https://marketplace.atlassian.com/apps/2897452546/ganttboard-for-jira">Atlassian Marketplace</a>.</li>
+<li>Open any Jira Scrum or Kanban project.</li>
+<li>Click the <strong>GanttBoard</strong> tab in the top navigation.</li>
+<li>Done — your issues render automatically as a Gantt chart.</li>
+</ol>
+
+<h2>Views</h2>
+<h3>Table + Gantt</h3>
+<p>The default view shows your spreadsheet on the left and the timeline on the right. Drag the column header right edge to resize. Right-click any column header for sort, pin and hide options.</p>
+
+<h3>Jira view vs Flat view</h3>
+<p>Toggle between hierarchical (epics contain stories) and flat (every task at the same level) using the segmented control in the toolbar.</p>
+
+<h2>Dependencies</h2>
+<h3>Drag-to-create</h3>
+<p>Every bar has a small dot at its start and at its end. Drag from one dot to another bar's dot — GanttBoard auto-detects the type:</p>
+<ul>
+<li><code>end → start</code> = Finish-to-Start (FS)</li>
+<li><code>start → start</code> = Start-to-Start (SS)</li>
+<li><code>end → end</code> = Finish-to-Finish (FF)</li>
+<li><code>start → end</code> = Start-to-Finish (SF)</li>
+</ul>
+
+<h3>Right-click "Link to…"</h3>
+<p>Right-click any bar → "Link to…" enters link mode. Click any other bar to complete the link via the dependency dialog.</p>
+
+<h2>Critical path</h2>
+<p>Click the <strong>⚡ Critical path</strong> button in the toolbar. GanttBoard runs a CPM forward and backward pass, computes float, and highlights the longest dependent chain in orange.</p>
+
+<h2>Baselines</h2>
+<p>Open the <strong>⋯</strong> overflow menu → <strong>Save baseline</strong>. A snapshot of every task's current dates is saved. Toggle <strong>Show baseline</strong> to render the original planned dates as faint blue strips under each bar.</p>
+
+<h2>Standup mode</h2>
+<p>Click the green <strong>🗓 Standup</strong> button. GanttBoard:</p>
+<ol>
+<li>Collects every assignee in the project</li>
+<li>Shuffles them into a random order</li>
+<li>Filters the chart to the current speaker only</li>
+<li>Auto-zooms to Day, scrolls to TODAY, hides done items, highlights overdue</li>
+</ol>
+<p>Use the green <strong>✓ Done · Next</strong> button to advance, or click any name in the bottom people bar to jump out of order. Press <span class="kbd">Esc</span> or click <strong>Exit</strong> to leave standup mode.</p>
+
+<h2>Inline editing</h2>
+<p>Double-click any of the following cells to edit in place — every change persists straight to Jira:</p>
+<ul>
+<li><strong>Status</strong> — dropdown of your workflow statuses (transitions the issue)</li>
+<li><strong>Assignee</strong> — dropdown of project members</li>
+<li><strong>Start / Due date</strong> — date picker</li>
+</ul>
+<p>Click the blue issue key (e.g. <code>SCRUM-9</code>) or double-click any Gantt bar to open the issue in Jira.</p>
+
+<h2>Filters</h2>
+<p>Click <strong>⚑ Filters</strong>. The popover lets you filter by Sprint (with an "Active sprint only" toggle), Epic, Status, Assignee, and Type. The button shows a live count badge with the number of active filters. Click <strong>Clear all</strong> in the popover to reset.</p>
+
+<h2>Search</h2>
+<p>The search box in the toolbar matches both issue key and summary, case-insensitively, as you type. Click the ✕ icon to clear.</p>
+
+<h2>Sort</h2>
+<p>Click the <strong>↑↓ Sort</strong> dropdown and pick a field: Key, Summary, Assignee, Status, Start date, or Due date. The ▲/▼ button toggles direction. You can also click any column header in the table.</p>
+
+<h2>Keyboard shortcuts</h2>
+<ul>
+<li><span class="kbd">↑</span> / <span class="kbd">↓</span> — navigate rows</li>
+<li><span class="kbd">←</span> / <span class="kbd">→</span> — collapse / expand epic</li>
+<li><span class="kbd">Enter</span> — open the focused issue in Jira</li>
+<li><span class="kbd">Space</span> — toggle expand</li>
+<li><span class="kbd">Shift</span>+<span class="kbd">D</span> — create dependency between selected tasks</li>
+<li><span class="kbd">⌘</span>+<span class="kbd">Z</span> — undo · <span class="kbd">⌘</span>+<span class="kbd">Shift</span>+<span class="kbd">Z</span> — redo</li>
+<li><span class="kbd">⌘</span>+<span class="kbd">A</span> — select all</li>
+<li><span class="kbd">Esc</span> — clear selection / exit modes</li>
+<li><span class="kbd">?</span> — show all shortcuts</li>
+</ul>
+
+<h2>Export</h2>
+<p>Open the <strong>⋯</strong> overflow menu → <strong>Export PNG</strong>. The full Gantt is rendered to a 1920×1080 PNG and downloaded to your computer.</p>
+
+<h2>Troubleshooting</h2>
+<p><strong>I don't see any bars.</strong> Your Jira issues need to have a Start date (custom field) and a Due date. GanttBoard reads <code>customfield_10015</code> for start date by default.</p>
+<p><strong>Standup button is greyed out.</strong> No assignees in the project. Assign at least one issue to a team member, then reload.</p>
+<p><strong>Need help?</strong> Visit the <a href="./support.html">support page</a>.</p>
+</body>
+</html>
